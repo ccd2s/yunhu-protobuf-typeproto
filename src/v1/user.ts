@@ -127,6 +127,30 @@ export namespace PUser {
     status: ProtoField(1, () => PV1.Status),
     data: ProtoField(2, MedalInfo, "repeated")
   });
+
+  /**
+   * 在线设备信息
+   */
+  export const ClientsInfo = ProtoMessage.of({
+    /** 用户id */
+    user_id: ProtoField(1, "string"),
+    /** "android"/"windows"/"Web" */
+    platform: ProtoField(3, "string"),
+    /** 设备ID */
+    device_id: ProtoField(4, "string"),
+    /** 上线时间戳 */
+    login_timestamp: ProtoField(5, "int64")
+  });
+
+  /**
+   * 获取在线设备
+   *
+   * GET /v1/user/clients
+   */
+  export const GetClients = ProtoMessage.of({
+    status: ProtoField(1, () => PV1.Status),
+    data: ProtoField(2, ClientsInfo, "repeated")
+  });
 }
 
 export namespace PUserSend {
