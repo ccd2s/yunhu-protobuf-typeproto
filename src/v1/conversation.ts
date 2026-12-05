@@ -1,5 +1,5 @@
 import { ProtoField, ProtoMessage } from "@saltify/typeproto";
-import { PV1 } from "./index.ts";
+import { PCommon, PCommonSend } from "./index.ts";
 
 export namespace PConversation {
   export const ConversationAtData = ProtoMessage.of({
@@ -9,7 +9,7 @@ export namespace PConversation {
     mentionedId: ProtoField(2, "string"),
     /** 被@的名称,感觉也没啥用 */
     mentionedName: ProtoField(3, "string"),
-    /** @消息所属的对话 ID(例如群 ID),感觉还没啥用 */
+    /** At 消息所属的对话 ID(例如群 ID),感觉还没啥用 */
     mentionedIn: ProtoField(4, "string"),
     /** 发起@的对象 ID */
     mentionerId: ProtoField(6, "string"),
@@ -44,7 +44,7 @@ export namespace PConversation {
     sendTimestamp: ProtoField(12, "uint64"),
     /** 是否为 VIP */
     isVip: ProtoField(13, "bool"),
-    /** @数据 */
+    /** At 数据 */
     atData: ProtoField(14, ConversationAtData),
     /** 用户真实名称 */
     name: ProtoField(15, "string"),
@@ -54,7 +54,7 @@ export namespace PConversation {
 
   /** 获取对话列表 */
   export const ConversationList = ProtoMessage.of({
-    status: ProtoField(1, () => PV1.Status),
+    header: ProtoField(1, () => PCommon.ResponseHeader),
     data: ProtoField(2, ConversationListData, "repeated"),
     total: ProtoField(3, "int32"),
     md5: ProtoField(4, "string")
@@ -64,6 +64,7 @@ export namespace PConversation {
 export namespace PConversationSend {
   /** 获取对话列表 */
   export const ConversationList = ProtoMessage.of({
+    header: ProtoField(1, () => PCommonSend.RequestHeader),
     /** 上次获取对话的 MD5, 如果与服务端一致则返回空列表 */
     md5: ProtoField(2, "string")
   });

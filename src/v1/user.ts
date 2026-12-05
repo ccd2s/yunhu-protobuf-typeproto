@@ -1,5 +1,5 @@
 import { ProtoField, ProtoMessage } from "@saltify/typeproto";
-import { PV1 } from "./index.ts";
+import { PCommon, PCommonSend } from "./index.ts";
 
 export namespace PUser {
   export const SelfInfoData = ProtoMessage.of({
@@ -19,7 +19,7 @@ export namespace PUser {
    * 获取自身信息
    */
   export const SelfInfo = ProtoMessage.of({
-    status: ProtoField(1, () => PV1.Status),
+    header: ProtoField(1, () => PCommon.ResponseHeader),
     data: ProtoField(2, SelfInfoData)
   });
 
@@ -116,7 +116,7 @@ export namespace PUser {
    * 获取用户信息
    */
   export const GetUser = ProtoMessage.of({
-    status: ProtoField(1, () => PV1.Status),
+    header: ProtoField(1, () => PCommon.ResponseHeader),
     data: ProtoField(2, GetUserData)
   });
 
@@ -124,7 +124,7 @@ export namespace PUser {
    * 获取自身勋章
    */
   export const GetSelfMedal = ProtoMessage.of({
-    status: ProtoField(1, () => PV1.Status),
+    header: ProtoField(1, () => PCommon.ResponseHeader),
     data: ProtoField(2, MedalInfo, "repeated")
   });
 
@@ -148,7 +148,7 @@ export namespace PUser {
    * GET /v1/user/clients
    */
   export const GetClients = ProtoMessage.of({
-    status: ProtoField(1, () => PV1.Status),
+    header: ProtoField(1, () => PCommon.ResponseHeader),
     data: ProtoField(2, ClientsInfo, "repeated")
   });
 }
@@ -158,15 +158,17 @@ export namespace PUserSend {
    * 获取用户信息
    */
   export const GetUser = ProtoMessage.of({
+    header: ProtoField(1, () => PCommonSend.RequestHeader),
     data: ProtoField(2, "string")
   });
 
   /**
    * 更改自身名称
    *
-   * 响应 {@link PV1.Base}
+   * 响应 {@link PCommon.Common}
    */
   export const EditNickname = ProtoMessage.of({
+    header: ProtoField(1, () => PCommonSend.RequestHeader),
     /** 欲修改的名称 */
     name: ProtoField(3, "string")
   });
@@ -174,9 +176,10 @@ export namespace PUserSend {
   /**
    * 更改自身头像
    *
-   * 响应 {@link PV1.Base}
+   * 响应 {@link PCommon.Common}
    */
   export const EditAvatar = ProtoMessage.of({
+    header: ProtoField(1, () => PCommonSend.RequestHeader),
     /** 完整 URL(https://...) */
     url: ProtoField(2, "string")
   });

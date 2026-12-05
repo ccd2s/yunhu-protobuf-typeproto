@@ -1,5 +1,5 @@
 import { ProtoField, ProtoMessage } from "@saltify/typeproto";
-import { PV1 } from "./index.ts";
+import { PCommon, PCommonSend } from "./index.ts";
 
 export namespace PInstruction {
   export const GetBotInstructionData = ProtoMessage.of({
@@ -21,7 +21,7 @@ export namespace PInstruction {
    * 获取机器人私聊指令
    */
   export const GetBotInstruction = ProtoMessage.of({
-    status: ProtoField(1, () => PV1.Status),
+    header: ProtoField(1, () => PCommon.ResponseHeader),
     data: ProtoField(2, GetBotInstructionData)
   });
 }
@@ -31,6 +31,7 @@ export namespace PInstructionSend {
    * 获取机器人私聊指令
    */
   export const GetBotInstruction = ProtoMessage.of({
+    header: ProtoField(1, () => PCommonSend.RequestHeader),
     botId: ProtoField(3, "string")
   });
 }

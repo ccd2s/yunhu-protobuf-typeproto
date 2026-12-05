@@ -1,5 +1,5 @@
 import { ProtoField, ProtoMessage } from "@saltify/typeproto";
-import { PV1 } from "./index.ts";
+import { PCommon, PCommonSend } from "./index.ts";
 
 export namespace PFriend {
   /** 聊天对象具体数据 */
@@ -38,7 +38,7 @@ export namespace PFriend {
 
   /** 获取通讯录 */
   export const AddressBookList = ProtoMessage.of({
-    status: ProtoField(1, () => PV1.Status),
+    header: ProtoField(1, () => PCommon.ResponseHeader),
     data: ProtoField(2, AddressBookData, "repeated"),
     md5: ProtoField(3, "string")
   });
@@ -91,7 +91,7 @@ export namespace PFriend {
 
   /** 申请/邀请列表 */
   export const RequestList = ProtoMessage.of({
-    status: ProtoField(1, () => PV1.Status),
+    header: ProtoField(1, () => PCommon.ResponseHeader),
     requests: ProtoField(2, RequestListData, "repeated"),
     total: ProtoField(3, "int32"),
     pending: ProtoField(4, "int32")
@@ -101,6 +101,7 @@ export namespace PFriend {
 export namespace PFriendSend {
   /** 获取通讯录列表 */
   export const AddressBookList = ProtoMessage.of({
+    header: ProtoField(1, () => PCommonSend.RequestHeader),
     /** 上一次通讯录的 MD5,如果和服务端一致则返回空列表 */
     md5: ProtoField(2, "string")
   });

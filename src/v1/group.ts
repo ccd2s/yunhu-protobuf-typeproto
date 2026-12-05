@@ -1,5 +1,5 @@
 import { ProtoField, ProtoMessage } from "@saltify/typeproto";
-import { PV1 } from "./index.ts";
+import { PCommon, PCommonSend } from "./index.ts";
 import { PWss } from "../index.ts";
 
 export namespace PGroup {
@@ -59,7 +59,7 @@ export namespace PGroup {
     isGag: ProtoField(25, "int64"),
     /** 标签(旧版) */
     tagOld: ProtoField(26, "string", "repeated"),
-    tag: ProtoField(27, () => PWss.PushMessageTag, "repeated"),
+    tag: ProtoField(27, () => PWss.TagGroup, "repeated"),
     /** 我的群昵称 */
     myGroupNickname: ProtoField(28, "string"),
     /** 群口令 */
@@ -121,7 +121,7 @@ export namespace PGroup {
 
   /** 获取群聊信息 */
   export const GroupInfo = ProtoMessage.of({
-    status: ProtoField(1, () => PV1.Status),
+    header: ProtoField(1, () => PCommon.ResponseHeader),
     data: ProtoField(2, GroupData),
     bot: ProtoField(3, BotData, "repeated")
   });
@@ -146,7 +146,7 @@ export namespace PGroup {
 
   /** 获取群成员列表 */
   export const ListMember = ProtoMessage.of({
-    status: ProtoField(1, () => PV1.Status),
+    header: ProtoField(1, () => PCommon.ResponseHeader),
     user: ProtoField(2, ListMemberUser, "repeated"),
     total: ProtoField(3, "int32")
   });
@@ -195,7 +195,7 @@ export namespace PGroup {
 
   /** 获取群机器人列表 */
   export const BotList = ProtoMessage.of({
-    status: ProtoField(1, () => PV1.Status),
+    header: ProtoField(1, () => PCommon.ResponseHeader),
     bot: ProtoField(2, BotData, "repeated"),
     instruction: ProtoField(3, InstructionData, "repeated"),
     menu: ProtoField(4, MenuData, "repeated")
@@ -203,13 +203,13 @@ export namespace PGroup {
 
   /** 获取群口令关联群聊 */
   export const InfoAddFriend = ProtoMessage.of({
-    status: ProtoField(1, () => PV1.Status),
+    header: ProtoField(1, () => PCommon.ResponseHeader),
     data: ProtoField(2, GroupData)
   });
 
   /** 创建群聊 */
   export const CreateGroup = ProtoMessage.of({
-    status: ProtoField(1, () => PV1.Status),
+    header: ProtoField(1, () => PCommon.ResponseHeader),
     /** 新群聊 ID */
     groupId: ProtoField(2, "string")
   });
@@ -220,12 +220,14 @@ export namespace PGroupSend {
    * 获取群聊信息。同时适用于 `dismiss-group` 和 `bot-list`
    */
   export const GroupInfo = ProtoMessage.of({
+    header: ProtoField(1, () => PCommonSend.RequestHeader),
     /** 群聊 ID */
     groupId: ProtoField(2, "string")
   });
 
   /** 编辑群聊信息 */
   export const EditGroup = ProtoMessage.of({
+    header: ProtoField(1, () => PCommonSend.RequestHeader),
     groupId: ProtoField(2, "string"),
     /** 群聊名称 */
     name: ProtoField(3, "string"),
@@ -249,6 +251,7 @@ export namespace PGroupSend {
 
   /** 获取群成员列表 */
   export const ListMember = ProtoMessage.of({
+    header: ProtoField(1, () => PCommonSend.RequestHeader),
     pagination: ProtoField(2, () => PGroup.Pagination),
     /** 群聊 ID */
     groupId: ProtoField(3, "string"),
@@ -258,12 +261,14 @@ export namespace PGroupSend {
 
   /** 获取群口令关联群聊 */
   export const InfoAddFriend = ProtoMessage.of({
+    header: ProtoField(1, () => PCommonSend.RequestHeader),
     /** 欲要搜索的群口令 */
     keyword: ProtoField(2, "string")
   });
 
   /** 创建群聊 */
   export const CreateGroup = ProtoMessage.of({
+    header: ProtoField(1, () => PCommonSend.RequestHeader),
     /** 群聊名称 */
     name: ProtoField(2, "string"),
     /** 群简介 */

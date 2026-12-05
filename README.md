@@ -85,7 +85,7 @@ const bytes = PFriendSend.AddressBookList.encode({
 
 // 解码（类型自动推断）
 const book = PFriend.AddressBookList.decode(bytes);
-console.log(book.status?.code, book.data);
+console.log(book.header?.code, book.data);
 ```
 
 WebSocket 推送消息示例：
@@ -94,7 +94,7 @@ WebSocket 推送消息示例：
 import { PWss } from "@nanoyunhu/yunhu-protobuf-typeproto";
 
 const msg = PWss.PushMessage.decode(buffer);
-// msg.cmd、msg.data 等字段具备完整类型
+// msg.header、msg.data 等字段具备完整类型
 ```
 
 消息定义本身也是普通的 TypeScript，例如：
@@ -120,7 +120,7 @@ const decoded = Example.decode(encoded);
 src/
 ├── index.ts              # 统一导出和基地址
 ├── v1/                   # v1 路由下的 API 消息
-│   ├── index.ts          # Base / Status 等
+│   ├── index.ts          # PCommon / PCommonSend 等通用结构与枚举
 │   ├── msg.ts            # v1/msg 路由下的 API 消息
 │   ├── user.ts           # v1/user 路由下的 API 消息
 │   └── ...
@@ -128,14 +128,14 @@ src/
     └── index.ts
 ```
 
-| 命名空间                  | 说明                                                      |
-| ------------------------- | --------------------------------------------------------- |
-| `PV1`                     | V1 通用结构（如请求状态 `Status`、`Base`）                |
-| `PFriend` / `PFriendSend` | 通讯录等好友侧收/发消息                                   |
-| `PGroup` 等               | 群相关（见 `src/v1/group.ts`）                            |
-| `PMsgSend`                | 发送消息请求体                                            |
-| `PUser`                   | 用户信息                                                  |
-| `PWss`                    | WebSocket 指令与推送内容（如 `PushMessage`、`Heartbeat`） |
+| 命名空间                  | 说明                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| `PCommon` / `PCommonSend` | 通用头与枚举（如 `ResponseHeader`、`RequestHeader`、`ChatType`、`ContentType`） |
+| `PFriend` / `PFriendSend` | 通讯录等好友侧收/发消息                                                         |
+| `PGroup` 等               | 群相关（见 `src/v1/group.ts`）                                                  |
+| `PMsgSend`                | 发送消息请求体                                                                  |
+| `PUser`                   | 用户信息                                                                        |
+| `PWss`                    | WebSocket 指令与推送内容（如 `WSMessage`、`PushMessage`、`BotBoardMessage`）    |
 
 构建产物位于 `lib/`，包入口为 ESM：`./lib/index.js`。
 

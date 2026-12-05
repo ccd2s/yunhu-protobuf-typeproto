@@ -1,6 +1,6 @@
 {
   "name": "@nanoyunhu/yunhu-protobuf-typeproto",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "description": "Yunhu's Code-First TypeScript Protobuf Implementation (Using Typeproto).",
   "license": "AGPL-3.0-or-later",
   "author": "ccd2s",
@@ -31,15 +31,16 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check"
+    "fmt:check": "oxfmt --check",
+    "prepack": "pnpm build"
   },
   "dependencies": {
     "@saltify/typeproto": "^0.4.1",
     "@types/node": "^26.6.11"
   },
   "devDependencies": {
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "typescript": "^7.0.2"
   },
   "engines": {

@@ -1,5 +1,6 @@
 import { ProtoField, ProtoMessage } from "@saltify/typeproto";
 import { PGroup } from "./group.ts";
+import { PCommonSend } from "./index.ts";
 
 export namespace PGroupTagSend {
   /**
@@ -8,6 +9,7 @@ export namespace PGroupTagSend {
    * 响应 {@link PGroup.ListMember}
    */
   export const TagMember = ProtoMessage.of({
+    header: ProtoField(1, () => PCommonSend.RequestHeader),
     pagination: ProtoField(2, () => PGroup.Pagination),
     /** 标签所处群聊 ID */
     groupId: ProtoField(3, "string"),

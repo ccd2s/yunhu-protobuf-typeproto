@@ -1,12 +1,12 @@
 import { ProtoField, ProtoMessage } from "@saltify/typeproto";
-import { PV1, PWss, PGroup } from "../index.ts";
+import { PCommon, PCommonSend, PWss, PGroup } from "../index.ts";
 
 export namespace PBot {
   /**
    * 获取机器人信息
    */
   export const BotInfo = ProtoMessage.of({
-    status: ProtoField(1, () => PV1.Status),
+    header: ProtoField(1, () => PCommon.ResponseHeader),
     data: ProtoField(2, () => PGroup.BotData)
   });
 
@@ -14,7 +14,7 @@ export namespace PBot {
    * 获取机器人群聊看板
    */
   export const Board = ProtoMessage.of({
-    status: ProtoField(1, () => PV1.Status),
+    header: ProtoField(1, () => PCommon.ResponseHeader),
     data: ProtoField(2, () => PWss.BotBoard)
   });
 
@@ -22,7 +22,7 @@ export namespace PBot {
    * 创建机器人
    */
   export const CreateBot = ProtoMessage.of({
-    status: ProtoField(1, () => PV1.Status),
+    header: ProtoField(1, () => PCommon.ResponseHeader),
     data: ProtoField(2, () => PGroup.BotData)
   });
 
@@ -30,7 +30,7 @@ export namespace PBot {
    * 获取使用者列表
    */
   export const ListFollower = ProtoMessage.of({
-    status: ProtoField(1, () => PV1.Status),
+    header: ProtoField(1, () => PCommon.ResponseHeader),
     user: ProtoField(2, () => PGroup.ListMemberUserInfo, "repeated"),
     total: ProtoField(3, "int32")
   });
@@ -48,7 +48,7 @@ export namespace PBot {
    * 获取加入群聊列表
    */
   export const JoinGroupList = ProtoMessage.of({
-    status: ProtoField(1, () => PV1.Status),
+    header: ProtoField(1, () => PCommon.ResponseHeader),
     group: ProtoField(2, GroupListInfo, "repeated"),
     total: ProtoField(3, "int32")
   });
@@ -59,6 +59,7 @@ export namespace PBotSend {
    * 获取机器人信息
    */
   export const BotInfo = ProtoMessage.of({
+    header: ProtoField(1, () => PCommonSend.RequestHeader),
     /** 机器人 ID */
     botId: ProtoField(2, "string")
   });
@@ -67,6 +68,7 @@ export namespace PBotSend {
    * 获取机器人群聊看板
    */
   export const Board = ProtoMessage.of({
+    header: ProtoField(1, () => PCommonSend.RequestHeader),
     /** 对象 ID */
     id: ProtoField(3, "string"),
     /** 对象类型 */
@@ -77,6 +79,7 @@ export namespace PBotSend {
    * 创建机器人
    */
   export const CreateBot = ProtoMessage.of({
+    header: ProtoField(1, () => PCommonSend.RequestHeader),
     /** 机器人名称 */
     name: ProtoField(2, "string"),
     /** 机器人简介 */
@@ -91,6 +94,7 @@ export namespace PBotSend {
    * 获取使用者列表。同时适用于 `join-group-list`
    */
   export const ListFollower = ProtoMessage.of({
+    header: ProtoField(1, () => PCommonSend.RequestHeader),
     pagination: ProtoField(2, () => PGroup.Pagination),
     /** 机器人 ID */
     botId: ProtoField(3, "string"),
