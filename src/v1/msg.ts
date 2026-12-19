@@ -2,42 +2,58 @@ import { ProtoField, ProtoMessage } from "@saltify/typeproto";
 import { PCommon, PCommonSend, PWss } from "../index.ts";
 
 export namespace PMsg {
-  export const ListMessageData = ProtoMessage.of({
+  export const FileDownloadRecord = ProtoMessage.of({
+    deviceId: ProtoField(1, "string"),
+    downloadPath: ProtoField(2, "string"),
+    createTime: ProtoField(3, "int64")
+  });
+
+  export const MsgListResponseMsgItem = ProtoMessage.of({
     /** 消息 ID */
     msgId: ProtoField(1, "string"),
-    /** 发送者 */
     sender: ProtoField(2, () => PWss.Sender),
     /** 消息位置: 左边 left/右边 right */
-    direction: ProtoField(3, "string"),
+    position: ProtoField(3, "string"),
     /**
      * 消息类型
      *
      * {@link PCommon.ContentType}
      */
     contentType: ProtoField(4, "int32"),
-    /** 消息内容 */
     content: ProtoField(5, () => PWss.Content),
     /** 时间戳(毫秒) */
-    sendTimestampMs: ProtoField(6, "uint64"),
+    sendTime: ProtoField(6, "int64"),
     /** 指令 */
-    cmd: ProtoField(7, () => PWss.Instruction1),
-    /** 撤回消息时间 */
-    recallTimestamp: ProtoField(8, "uint64"),
+    instruction: ProtoField(7, () => PWss.Instruction1),
+    /** 消息撤回时间 */
+    isRecall: ProtoField(8, "int64"),
     /** 引用消息 ID */
-    quoteMsgId: ProtoField(9, "string"),
-    /** 消息序列 */
-    msgSeq: ProtoField(10, "uint32"),
+    parentId: ProtoField(9, "string"),
+    sequence: ProtoField(10, "int64"),
+    updateTime: ProtoField(11, "int64"),
     /** 最后编辑时间 */
-    editTimestamp: ProtoField(12, "uint64")
+    editTime: ProtoField(12, "int64"),
+    fileDownloadRecord: ProtoField(13, FileDownloadRecord)
   });
 
   /**
-   * 列出消息列表。同时适用于 `list-message`、`list-message-by-mid-seq`、`pic-list-message-by-mid-seq` 和 `list-message-by-seq`
+   * 通过消息序列列出消息响应
    */
-  export const ListMessage = ProtoMessage.of({
+  export const MsgListBySeqResponse = ProtoMessage.of({
     header: ProtoField(1, () => PCommon.ResponseHeader),
-    data: ProtoField(2, ListMessageData, "repeated"),
+    /** 消息数据 */
+    msgs: ProtoField(2, MsgListResponseMsgItem, "repeated"),
+    /** 消息数 */
     total: ProtoField(3, "int32")
+  });
+
+  /**
+   * 列出消息响应
+   */
+  export const MsgListResponse = ProtoMessage.of({
+    header: ProtoField(1, () => PCommon.ResponseHeader),
+    /** 消息数据 */
+    msgs: ProtoField(2, MsgListResponseMsgItem, "repeated")
   });
 
   /**
@@ -97,67 +113,55 @@ export namespace PMsgSend {
   });
 
   /**
-   * 按消息 ID 或 SEQ 列出消息
+   * 通过消息序列列出消息
+   *
+   * 响应 {@link PMsg.MsgListBySeqResponse}
    */
-  export const SendListMessageByMidSeq = ProtoMessage.of({
+  export const MsgListBySeqRequest = ProtoMessage.of({
     header: ProtoField(1, () => PCommonSend.RequestHeader),
-    /** 与 msgId 二选一，msgSeq 优先，填 -1 以使用 msgId */
-    msgSeq: ProtoField(3, "int32"),
+    /** 获取消息数 */
+    size: ProtoField(2, "int32"),
+    /** 从第 N 个消息开始 */
+    sequence: ProtoField(3, "int32"),
     /**
-     * 欲获取的信息对象的类别
+     * 对象类型
      *
      * {@link PCommon.ChatType}
      */
     chatType: ProtoField(4, "int32"),
-    /** 欲获取的信息对象 */
+    /** 对象 ID */
     chatId: ProtoField(5, "string"),
-    field6: ProtoField(6, "uint64", "optional"),
+    beforeSize: ProtoField(6, "int32"),
     /** 获取的消息数 */
-    msgCount: ProtoField(7, "int32"),
-    /** 与 msgSeq 二选一 */
+    afterSize: ProtoField(7, "int32"),
     msgId: ProtoField(8, "string")
   });
 
   /**
-   * 按消息 SEQ 列出消息，一般用来列出最新消息（距离最新消息大于 30 个只会返回最新消息）
+   * 列出消息
+   *
+   * 响应 {@link PMsg.MsgListResponse}
    */
-  export const SendListMsgBySeq = ProtoMessage.of({
-    header: ProtoField(1, () => PCommonSend.RequestHeader),
-    /** 从第 N 个消息开始，填 0 列出最新消息 */
-    msgStart: ProtoField(3, "uint32"),
-    /**
-     * 欲获取的信息对象的类别
-     *
-     * {@link PCommon.ChatType}
-     */
-    chatType: ProtoField(4, "int32"),
-    /** 欲获取的信息对象 */
-    chatId: ProtoField(5, "string")
-  });
-
-  /**
-   * 列出消息。列出的是指定消息 ID 前的消息
-   */
-  export const SendListMsg = ProtoMessage.of({
+  export const MsgListRequest = ProtoMessage.of({
     header: ProtoField(1, () => PCommonSend.RequestHeader),
     /** 获取消息数 */
-    msgCount: ProtoField(2, "int32"),
+    size: ProtoField(2, "int32"),
     /** 从指定消息 ID 开始 */
-    msgId: ProtoField(3, "string"),
+    previousMsgId: ProtoField(3, "string"),
     /**
-     * 欲获取的信息对象的类别
+     * 对象类型
      *
      * {@link PCommon.ChatType}
      */
     chatType: ProtoField(4, "int32"),
-    /** 欲获取的信息对象 */
+    /** 对象 ID */
     chatId: ProtoField(5, "string")
   });
 
   /**
    * 发送按钮点击事件
    *
-   * 响应 {@link PCommon.Common}
+   * 响应 {@link PCommon.ThinResponse}
    */
   export const ButtonReportRequest = ProtoMessage.of({
     header: ProtoField(1, () => PCommonSend.RequestHeader),
@@ -180,7 +184,7 @@ export namespace PMsgSend {
   /**
    * 撤回信息。同时适用于 `recall-msg-batch`
    *
-   * 响应 {@link PCommon.Common}
+   * 响应 {@link PCommon.ThinResponse}
    */
   export const RecallMsg = ProtoMessage.of({
     header: ProtoField(1, () => PCommonSend.RequestHeader),

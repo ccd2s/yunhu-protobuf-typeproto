@@ -7,7 +7,7 @@ export namespace PBot {
    */
   export const BotInfo = ProtoMessage.of({
     header: ProtoField(1, () => PCommon.ResponseHeader),
-    data: ProtoField(2, () => PGroup.BotData)
+    data: ProtoField(2, () => PGroup.Bot)
   });
 
   /**
@@ -23,7 +23,18 @@ export namespace PBot {
    */
   export const CreateBot = ProtoMessage.of({
     header: ProtoField(1, () => PCommon.ResponseHeader),
-    data: ProtoField(2, () => PGroup.BotData)
+    data: ProtoField(2, () => PGroup.Bot)
+  });
+
+  export const ListFollowerUser = ProtoMessage.of({
+    /** 用户 ID */
+    userId: ProtoField(1, "string"),
+    /** 昵称 */
+    name: ProtoField(2, "string"),
+    /** 头像 URL */
+    avatarUrl: ProtoField(4, "string"),
+    /** 是否 VIP */
+    isVip: ProtoField(6, "bool")
   });
 
   /**
@@ -31,8 +42,9 @@ export namespace PBot {
    */
   export const ListFollower = ProtoMessage.of({
     header: ProtoField(1, () => PCommon.ResponseHeader),
-    user: ProtoField(2, () => PGroup.ListMemberUserInfo, "repeated"),
-    total: ProtoField(3, "int32")
+    user: ProtoField(2, ListFollowerUser, "repeated"),
+    /** 总数 */
+    totol: ProtoField(3, "int32")
   });
 
   export const GroupListInfo = ProtoMessage.of({
@@ -95,7 +107,7 @@ export namespace PBotSend {
    */
   export const ListFollower = ProtoMessage.of({
     header: ProtoField(1, () => PCommonSend.RequestHeader),
-    pagination: ProtoField(2, () => PGroup.Pagination),
+    pagination: ProtoField(2, () => PCommonSend.RequestPagination),
     /** 机器人 ID */
     botId: ProtoField(3, "string"),
     /** 搜索关键词 */

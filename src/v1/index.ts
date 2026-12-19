@@ -14,17 +14,30 @@ export namespace PCommon {
     message: ProtoField(3, "string")
   });
 
-  /** V1 API Common */
-  export const Common = ProtoMessage.of({
+  /** 通用状态响应 */
+  export const ThinResponse = ProtoMessage.of({
     header: ProtoField(1, ResponseHeader)
   });
 
-  /* 聊天类型 */
+  /* 会话类型 */
   export const ChatType = {
     CT_UNKNOWN: 0,
     CT_P2P: 1,
     CT_GROUP: 2,
     CT_BOT: 3
+  } as const satisfies Record<string, number>;
+
+  /* 用户关系 */
+  export const UserRelation = {
+    UR_STRANGER: 0,
+    UR_FRIEND: 1
+  } as const satisfies Record<string, number>;
+
+  /* 机器人类型 */
+  export const BotType = {
+    BOT_TYPE_NORMAL: 0,
+    /** 系统通知 Bot 不允许邀请进群 */
+    BOT_TYPE_NOTICE: 1
   } as const satisfies Record<string, number>;
 
   /* 内容类型 */
@@ -88,6 +101,14 @@ export namespace PCommonSend {
   export const RequestHeader = ProtoMessage.of({
     reqId: ProtoField(1, "int64"),
     userId: ProtoField(2, "int64")
+  });
+
+  /** 分页参数 */
+  export const RequestPagination = ProtoMessage.of({
+    /** 分页大小 */
+    size: ProtoField(1, "int32"),
+    /** 页数 */
+    page: ProtoField(2, "int32")
   });
 }
 

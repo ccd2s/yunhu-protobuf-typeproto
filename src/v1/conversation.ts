@@ -2,70 +2,78 @@ import { ProtoField, ProtoMessage } from "@saltify/typeproto";
 import { PCommon, PCommonSend } from "./index.ts";
 
 export namespace PConversation {
-  export const ConversationAtData = ProtoMessage.of({
-    /** 似乎是名称 ID */
-    field1: ProtoField(1, "uint64"),
+  export const AtRecord = ProtoMessage.of({
+    id: ProtoField(1, "int64"),
     /** 被@的 ID,感觉没啥用 */
-    mentionedId: ProtoField(2, "string"),
+    userId: ProtoField(2, "string"),
     /** 被@的名称,感觉也没啥用 */
-    mentionedName: ProtoField(3, "string"),
+    nickname: ProtoField(3, "string"),
     /** At 消息所属的对话 ID(例如群 ID),感觉还没啥用 */
-    mentionedIn: ProtoField(4, "string"),
+    chatId: ProtoField(4, "string"),
+    messageContent: ProtoField(5, "string"),
     /** 发起@的对象 ID */
-    mentionerId: ProtoField(6, "string"),
+    sourceId: ProtoField(6, "string"),
     /** 发起@对象的名称 */
-    mentionerName: ProtoField(7, "string"),
+    sourceNickname: ProtoField(7, "string"),
     /** 发起@的消息序列 */
-    msgSeq: ProtoField(8, "uint64")
+    sequence: ProtoField(8, "int64")
   });
 
-  export const ConversationListData = ProtoMessage.of({
+  export const ConversationListResponseConversationItem = ProtoMessage.of({
     /** 对象 ID */
     chatId: ProtoField(1, "string"),
-    /** 对象类型 */
+    /**
+     * 对象类型
+     *
+     * {@link PCommon.ChatType}
+     */
     chatType: ProtoField(2, "int32"),
     /** 备注名称 */
-    remark: ProtoField(3, "string"),
+    conversationName: ProtoField(3, "string"),
     /** 消息内容 */
-    chatContent: ProtoField(4, "string"),
+    conversationContent: ProtoField(4, "string"),
     /** 加入对话列表时间戳(毫秒) */
-    timestampMs: ProtoField(5, "uint64"),
+    sort: ProtoField(5, "int64"),
     /** 未读消息数 */
-    unreadMsg: ProtoField(6, "int32"),
+    unreadCount: ProtoField(6, "int64"),
     /** 是否被@ */
-    at: ProtoField(7, "bool"),
+    isAt: ProtoField(7, "int64"),
     /** 头像 ID */
-    avatarId: ProtoField(8, "uint64"),
+    avatarId: ProtoField(8, "int64"),
     /** 头像 URL */
     avatarUrl: ProtoField(9, "string"),
+    updateTime: ProtoField(10, "int64"),
     /** 免打扰 */
-    doNotDisturb: ProtoField(11, "bool"),
+    noNotify: ProtoField(11, "int64"),
     /** 消息发送时间戳(秒) */
-    sendTimestamp: ProtoField(12, "uint64"),
+    msgTime: ProtoField(12, "int64"),
     /** 是否为 VIP */
-    isVip: ProtoField(13, "bool"),
+    isVip: ProtoField(13, "int64"),
     /** At 数据 */
-    atData: ProtoField(14, ConversationAtData),
+    atRecords: ProtoField(14, AtRecord, "repeated"),
     /** 用户真实名称 */
-    name: ProtoField(15, "string"),
+    chatName: ProtoField(15, "string"),
     /** 认证,1-官方, 2-地区 */
-    certificationLevel: ProtoField(16, "int32")
+    certificationLevel: ProtoField(16, "int64")
   });
 
-  /** 获取对话列表 */
-  export const ConversationList = ProtoMessage.of({
+  /** 列出对话 */
+  export const ConversationListResponse = ProtoMessage.of({
     header: ProtoField(1, () => PCommon.ResponseHeader),
-    data: ProtoField(2, ConversationListData, "repeated"),
-    total: ProtoField(3, "int32"),
-    md5: ProtoField(4, "string")
+    conversations: ProtoField(2, ConversationListResponseConversationItem, "repeated"),
+    /** 列表中对话的数量 */
+    conversationsTotal: ProtoField(3, "int64"),
+    /** 对话列表的 md5 */
+    hash: ProtoField(4, "string")
   });
 }
 
 export namespace PConversationSend {
   /** 获取对话列表 */
-  export const ConversationList = ProtoMessage.of({
+  export const ConversationListRequest = ProtoMessage.of({
     header: ProtoField(1, () => PCommonSend.RequestHeader),
+    pagination: ProtoField(2, () => PCommonSend.RequestPagination),
     /** 上次获取对话的 MD5, 如果与服务端一致则返回空列表 */
-    md5: ProtoField(2, "string")
+    hash: ProtoField(3, "string")
   });
 }

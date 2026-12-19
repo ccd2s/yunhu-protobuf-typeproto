@@ -2,122 +2,141 @@ import { ProtoField, ProtoMessage } from "@saltify/typeproto";
 import { PCommon, PCommonSend } from "./index.ts";
 
 export namespace PUser {
-  export const SelfInfoData = ProtoMessage.of({
-    id: ProtoField(1, "string"),
-    name: ProtoField(2, "string"),
+  export const User = ProtoMessage.of({
+    /** 用户 ID */
+    userId: ProtoField(1, "string"),
+    /** 用户名 */
+    nickname: ProtoField(2, "string"),
+    nicknameId: ProtoField(3, "int64"),
+    /** 头像 URL */
     avatarUrl: ProtoField(4, "string"),
+    /** 头像 ID */
     avatarId: ProtoField(5, "int64"),
+    /** 手机号 */
     phone: ProtoField(6, "string"),
+    /** 邮箱 */
     email: ProtoField(7, "string"),
-    coin: ProtoField(8, "double"),
-    isVip: ProtoField(9, "bool"),
-    vipExpiredTimestamp: ProtoField(10, "int64"),
-    invitationCode: ProtoField(12, "string")
+    /** 金币数 */
+    goldCoinAmount: ProtoField(8, "double"),
+    /** 是否为 VIP */
+    isVip: ProtoField(9, "int64"),
+    /** VIP 过期时间 */
+    vipEndTime: ProtoField(10, "int64"),
+    /** VIP 开通状态 */
+    vipStatus: ProtoField(11, "int64"),
+    /** 邀请码 */
+    inviteCode: ProtoField(12, "string"),
+    tokenCount: ProtoField(13, "double")
   });
 
   /**
-   * 获取自身信息
+   * 获取用户自身信息
    */
-  export const SelfInfo = ProtoMessage.of({
+  export const UserInfoResponse = ProtoMessage.of({
     header: ProtoField(1, () => PCommon.ResponseHeader),
-    data: ProtoField(2, SelfInfoData)
+    user: ProtoField(2, User)
   });
 
   /**
    * 勋章信息
    */
-  export const MedalInfo = ProtoMessage.of({
+  export const Medal = ProtoMessage.of({
     /** 勋章 ID */
-    id: ProtoField(1, "uint64"),
+    id: ProtoField(1, "int64"),
     /** 勋章名称 */
     name: ProtoField(2, "string"),
+    desc: ProtoField(3, "string"),
+    imageUrl: ProtoField(4, "string"),
     /** 勋章顺序 */
-    sort: ProtoField(5, "uint64")
+    sort: ProtoField(5, "int64")
   });
 
   /**
    * 备注信息
    */
-  export const RemarkInfo = ProtoMessage.of({
+  export const UserRemarks = ProtoMessage.of({
     /** 备注名 */
-    remarkName: ProtoField(1, "string"),
+    name: ProtoField(1, "string"),
     /** 手机号 */
     phone: ProtoField(2, "string"),
     /** 其他备注（格式为 JSON，示例：'[{"key":"他是","value":"我的朋友"},{"key":"职业","value":"打工人"}]'） */
-    extraRemark: ProtoField(3, "string")
+    other: ProtoField(3, "string")
   });
 
   /**
    * 个人信息
    */
-  export const ProfileInfo = ProtoMessage.of({
+  export const UserAttr = ProtoMessage.of({
     /** 该用户上次活跃时间 */
-    lastActiveTime: ProtoField(1, "string"),
+    lastLoginTimeText: ProtoField(1, "string"),
     /** 简介 */
     introduction: ProtoField(2, "string"),
     /** 性别: 1-男，2-女，3-其他 */
-    gender: ProtoField(3, "int32"),
+    gender: ProtoField(3, "int64"),
     /** 生日时间戳 */
-    birthdayTimestamp: ProtoField(4, "uint64"),
+    birthday: ProtoField(4, "int64"),
+    province: ProtoField(5, "string"),
     /** 城市 */
-    city: ProtoField(5, "string"),
+    city: ProtoField(6, "string"),
     /** 地区 */
-    district: ProtoField(6, "string"),
-    /** 详细地址 */
-    address: ProtoField(7, "string")
+    district: ProtoField(7, "string")
   });
 
-  export const GetUserData = ProtoMessage.of({
+  export const User2 = ProtoMessage.of({
     /** 用户 id */
-    id: ProtoField(1, "string"),
+    userId: ProtoField(1, "string"),
     /** 用户名 */
-    name: ProtoField(2, "string"),
+    nickname: ProtoField(2, "string"),
     /** 名称 ID */
-    nameId: ProtoField(3, "uint64"),
+    nicknameId: ProtoField(3, "int64"),
     /** 头像 URL */
     avatarUrl: ProtoField(4, "string"),
     /** 头像 ID */
-    avatarId: ProtoField(5, "uint64"),
+    avatarId: ProtoField(5, "int64"),
     /** 勋章信息 */
-    medal: ProtoField(6, MedalInfo, "repeated"),
+    medals: ProtoField(6, Medal, "repeated"),
     /** 注册时间,格式: YYYY-MM-DD hh:mm:ss */
-    registerTime: ProtoField(7, "string"),
+    registerTimeText: ProtoField(7, "string"),
     /** 免打扰 */
-    doNotDisturb: ProtoField(8, "bool"),
+    noNotify: ProtoField(8, "int32"),
     /** 封禁 ID */
     banId: ProtoField(9, "int64"),
     /** 封禁结束时间(时间戳),永久无此项 */
-    banUntilTimestamp: ProtoField(10, "int64"),
+    banEndTime: ProtoField(10, "int64"),
     /** 在线天数 */
-    onlineDay: ProtoField(11, "int32"),
+    onLineDay: ProtoField(11, "int64"),
     /** 连续在线天数 */
-    continuousOnlineDay: ProtoField(12, "int32"),
+    continuousOnLineDay: ProtoField(12, "int64"),
     /** 是否为 vip */
-    isVip: ProtoField(13, "bool"),
+    isVip: ProtoField(13, "int64"),
     /** VIP 过期时间(时间戳) */
-    vipExpiredTimestamp: ProtoField(14, "uint64"),
+    vipEndTime: ProtoField(14, "int64"),
     /** VIP 情况 */
-    vipstatus: ProtoField(15, "int32"),
+    vipStatus: ProtoField(15, "int64"),
     /** 黑名单 */
-    isBlocked: ProtoField(16, "bool"),
+    blackList: ProtoField(16, "int32"),
     /** 置顶会话 */
-    top: ProtoField(17, "bool"),
+    isSticky: ProtoField(17, "int64"),
     /** 备注信息 */
-    remarkInfo: ProtoField(18, RemarkInfo),
+    remarks: ProtoField(18, UserRemarks),
     /** 用户资料信息 */
-    profileInfo: ProtoField(19, ProfileInfo),
+    attr: ProtoField(19, UserAttr),
     /** IP 归属地（国家） */
-    ipGeo: ProtoField(20, "string"),
+    country: ProtoField(20, "string"),
     /** 封禁原因 */
     banReason: ProtoField(21, "string")
   });
 
   /**
    * 获取用户信息
+   *
+   * - `4402` 该用户不存在
+   * - `7100` 因违反相关规定，该用户被封禁
    */
-  export const GetUser = ProtoMessage.of({
+  export const UserGetResponse = ProtoMessage.of({
     header: ProtoField(1, () => PCommon.ResponseHeader),
-    data: ProtoField(2, GetUserData)
+    /** 数据 */
+    user: ProtoField(2, User2)
   });
 
   /**
@@ -125,11 +144,19 @@ export namespace PUser {
    */
   export const GetSelfMedal = ProtoMessage.of({
     header: ProtoField(1, () => PCommon.ResponseHeader),
-    data: ProtoField(2, MedalInfo, "repeated")
+    /** 勋章信息 */
+    medal: ProtoField(2, Medal, "repeated")
   });
 
   /**
-   * 在线设备信息
+   * 编辑自身昵称/头像响应
+   */
+  export const UserEditResponse = ProtoMessage.of({
+    header: ProtoField(1, () => PCommon.ResponseHeader)
+  });
+
+  /**
+   * 在线设备列表
    */
   export const ClientsInfo = ProtoMessage.of({
     /** 用户id */
@@ -147,9 +174,10 @@ export namespace PUser {
    *
    * GET /v1/user/clients
    */
-  export const GetClients = ProtoMessage.of({
+  export const ClientsResponse = ProtoMessage.of({
     header: ProtoField(1, () => PCommon.ResponseHeader),
-    data: ProtoField(2, ClientsInfo, "repeated")
+    /** 设备列表（多个） */
+    devices: ProtoField(2, ClientsInfo, "repeated")
   });
 }
 
@@ -157,30 +185,21 @@ export namespace PUserSend {
   /**
    * 获取用户信息
    */
-  export const GetUser = ProtoMessage.of({
+  export const UserGetRequest = ProtoMessage.of({
     header: ProtoField(1, () => PCommonSend.RequestHeader),
-    data: ProtoField(2, "string")
+    userId: ProtoField(2, "string")
   });
 
   /**
-   * 更改自身名称
+   * 编辑自身昵称/头像
    *
-   * 响应 {@link PCommon.Common}
+   * 响应 {@link PUser.UserEditResponse}
    */
-  export const EditNickname = ProtoMessage.of({
-    header: ProtoField(1, () => PCommonSend.RequestHeader),
-    /** 欲修改的名称 */
-    name: ProtoField(3, "string")
-  });
-
-  /**
-   * 更改自身头像
-   *
-   * 响应 {@link PCommon.Common}
-   */
-  export const EditAvatar = ProtoMessage.of({
+  export const UserEditRequest = ProtoMessage.of({
     header: ProtoField(1, () => PCommonSend.RequestHeader),
     /** 完整 URL(https://...) */
-    url: ProtoField(2, "string")
+    avatarUrl: ProtoField(2, "string"),
+    /** 修改后的名称 */
+    nickname: ProtoField(3, "string")
   });
 }

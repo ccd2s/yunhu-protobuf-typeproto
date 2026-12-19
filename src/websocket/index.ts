@@ -35,7 +35,9 @@ export namespace PWss {
     | "answer"
     | "candidate"
     | "leave"
-    | "keepalive";
+    | "keepalive"
+    | "updateChatName"
+    | "updateChatAvatar";
 
   export const WSHeader = ProtoMessage.of({
     /** 请求 ID */
@@ -437,5 +439,53 @@ export namespace PWss {
   export const CommonMessage = ProtoMessage.of({
     header: ProtoField(1, WSHeader),
     data: ProtoField(2, CommonMessageData)
+  });
+
+  /** 更新会话名称详情 */
+  export const UpdateChatNamePayload = ProtoMessage.of({
+    chatId: ProtoField(1, "string"),
+    /** {@link PCommon.ChatType} */
+    chatType: ProtoField(2, "int32"),
+    name: ProtoField(3, "string")
+  });
+
+  /** Data 数据层 */
+  export const UpdateChatNameData = ProtoMessage.of({
+    typeUrl: ProtoField(1, "string"),
+    value: ProtoField(2, UpdateChatNamePayload)
+  });
+
+  /**
+   * 更新会话名称
+   *
+   * 对应 cmd：`updateChatName`
+   */
+  export const UpdateChatName = ProtoMessage.of({
+    header: ProtoField(1, WSHeader),
+    data: ProtoField(2, UpdateChatNameData)
+  });
+
+  /** 更新会话头像详情 */
+  export const UpdateChatAvatarPayload = ProtoMessage.of({
+    chatId: ProtoField(1, "string"),
+    /** {@link PCommon.ChatType} */
+    chatType: ProtoField(2, "int32"),
+    avatarUrl: ProtoField(3, "string")
+  });
+
+  /** Data 数据层 */
+  export const UpdateChatAvatarData = ProtoMessage.of({
+    typeUrl: ProtoField(1, "string"),
+    value: ProtoField(2, UpdateChatAvatarPayload)
+  });
+
+  /**
+   * 更新会话头像
+   *
+   * 对应 cmd：`updateChatAvatar`
+   */
+  export const UpdateChatAvatar = ProtoMessage.of({
+    header: ProtoField(1, WSHeader),
+    data: ProtoField(2, UpdateChatAvatarData)
   });
 }
